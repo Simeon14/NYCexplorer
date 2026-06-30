@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Swift Package Manager / build output
+.build/
+Core/.build/
+.swiftpm/
+Package.resolved.tmp
+
+# Xcode
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+
+# The Xcode project is generated from App/project.yml (scripts/generate_xcodeproj.sh).
+# It is committed for convenience; ignore only its per-user state above.
+
+# Local demo .app bundle
+build/

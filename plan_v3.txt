@@ -1,0 +1,273 @@
+NYCExplorer: Implementation Plan (rev. 3)
+=========================================
+
+CONTEXT
+-------
+A personal app for Mac and iPhone to track which Manhattan streets the user has traveled, so the
+user can SEE the streets they've covered build up on a map over time. Routes are entered manually,
+either by tapping waypoints that snap to real streets or by entering an origin and destination, with
+the computed route then editable.
+
+The core product is: a map of Manhattan where streets you've traveled are highlighted, plus fast
+manual route entry and a history of those routes. We are not building a percent-covered metric.
+Aggregate progress stats are out of scope for this build and only noted as a possible add-on later
+(see Phase 3).
+
+LOCKED DECISIONS
+----------------
+- Platform:       Native SwiftUI multiplatform app; iPhone (iOS 17+) and TRUE NATIVE macOS (14+),
+                  NOT Mac Catalyst.
+- Coverage unit:  Block-segment, keyed on LION SegmentID (see Round 1, item 1).
+- Direction:      Undirected (traveling a block either way completes it).
+- Street data:    NYC LION centerline (Manhattan), one representative centerline row per block.
+- Geographic scope: MAIN ISLAND ONLY. Exclude Roosevelt, Randalls/Wards, Governors, Liberty, Ellis,
+                  AND Marble Hill (it is BOROCODE 1 but physically on the Bronx mainland). See R2.5.
+- Street types:   Public roads + Central Park drives + in-grid road bridges. Exclude highways
+                  (FDR / West Side Hwy), ramps, alleys, footpaths, step-streets, driveways, ferries,
+                  tunnels, non-physical/paper segments. See R2.1 and R2.3.
+- Divided roads:  ONE representative centerline per block (no double-drawn roadbeds). See R2.1.
+- Input methods:  Tap-waypoints (snap to roads) + origin/destination, both editable. Tap at each
+                  TURN; A* fills the straight runs between waypoints (see R2-polish, interaction).
+- Per-route data: Date (normalized calendar day) + the data needed to re-edit (waypoints). See R2.7.
+- Storage:        Local only per device, no iCloud sync.
+- Stats:          Not building a percent-covered metric. Optional progress stats deferred (Phase 3).
+
+KEY ARCHITECTURAL INSIGHT
+-------------------------
+Routing runs over OUR OWN bundled street graph, so a computed route is already an ordered list of our
+block-segments. Both input methods produce covered segments directly, with NO separate map-matching
+step. The street graph is the single source of truth for both routing and coverage.
+
+ARCHITECTURE OVERVIEW
+---------------------
+Two datasets:
+1. Street graph (read-only, bundled): every main-island public-road block-segment, built once offline
+   from LION. Powers rendering, snapping, and on-device routing.
+2. User data (local, writable): the routes the user entered. Coverage is derived from them via a
+   per-segment reference count (Round 1, item 2; edit handling in R2.4).
+
+The core app runs fully on-device and offline. The ONE exception is address-based origin/destination
+search in Phase 2, which uses Apple's online geocoding; everything else needs no network (Round 1,
+item 4).
+
+Scale: ~5,000 intersections and ~10,000-12,000 main-island block-segments. Bundles to a few MB; A*
+routing completes in single-digit ms. No server, no paid APIs.
+
+REVIEW RESOLUTIONS - ROUND 1
+----------------------------
+1. EDGE / COVERAGE KEY = SegmentID, not PHYSICALID. A single PHYSICALID can span multiple rows and
+   (fromNode,toNode) pairs. We use the one representative centerline row per block (R2.1) and key the
+   edge AND coverage on its unique SegmentID. PHYSICALID is kept only as an attribute for grouping
+   segments into a named street.
+2. COVERAGE IS REFERENCE-COUNTED ([SegmentID: Int]); covered = count > 0. (Edit handling: R2.4.)
+3. ROUTE MODEL PERSISTS WAYPOINTS so legs can be re-routed on edit. Geometry is DERIVED from
+   SegmentIDs + the graph at render time, never stored on the route.
+4. OFFLINE CLAIM CORRECTED. Core is fully offline; only address geocoding (Phase 2) is online, with
+   a tap-to-place fallback.
+5. MAIN-ISLAND FILTER = largest connected component of the BOROCODE=1 graph, sanity-checked against a
+   main-island boundary polygon; defined NO-ROUTE behavior (message + add-waypoint / manual toggle).
+6. RW_TYPE inclusion confirmed in Phase 0 via named spot-checks (see Phase 0).
+7. PERCENT METRIC: Not part of this build (data is present to add a length-weighted stat later).
+8. SNAPPING via in-memory node index + R*Tree segment lookup (bbox candidates, then point-to-polyline
+   refine). (Snap-distance target corrected in R2.2; node index scope in R2.8.)
+9. MAC TARGET = TRUE NATIVE macOS via NSViewRepresentable + NSClickGestureRecognizer; iOS uses
+   UIViewRepresentable + UITapGestureRecognizer; one #if os() split, rest shared.
+10. PROJECT = standard Xcode MULTIPLATFORM App; deps via SPM (GRDB.swift).
+11. GEOMETRY reprojected 2263 -> 4326, oriented fromNode -> toNode, geodesic length in meters.
+    (On-disk blob layout pinned in R2.9.)
+12. SNAP TOLERANCE defined (corrected to measure against segments in R2.2).
+
+REVIEW RESOLUTIONS - ROUND 2
+----------------------------
+R2.1  ROW-SELECTION RULE FOR "ONE CENTERLINE PER BLOCK" (fixes the generic-vs-roadbed trap).
+      LION represents undivided streets (most of the grid) as a SINGLE centerline row with NO
+      generic row, while divided roadways (Park Ave malls, etc.) have multiple ROADBED rows PLUS one
+      GENERIC row. Selecting "generic only" would silently drop the entire undivided grid; keeping
+      roadbeds would double-draw and double-count divided roads.
+      RULE: keep exactly one representative centerline per block by KEEPING SegmentType in
+      {Undivided, Generic} and EXCLUDING Roadbed plus all non-physical types (paper/boundary/
+      connector/box). Confirm the exact SegmentType code values against the LION data dictionary in
+      Phase 0.
+      DIVIDED-ROAD REPRESENTATION: median-divided roads (e.g. Park Ave) resolve to their single
+      Generic centerline (one line, not doubled). The Central Park drives are separate one-way
+      roadways (typically Undivided), so East Drive and West Drive each appear once.
+      COMPLETENESS SPOT-CHECKS (Phase 0): a known undivided side street present exactly once; Park
+      Ave present once and not doubled; Central Park East Drive and West Drive each present once.
+
+R2.2  SNAP DISTANCE MEASURED TO THE NEAREST SEGMENT, NOT THE NEAREST NODE.
+      Manhattan crosstown blocks are ~270 m, so a valid mid-block tap can be ~135 m from the nearest
+      intersection. The "are you on a street?" acceptance test therefore measures distance to the
+      nearest SEGMENT (reject only if > ~50 m from any segment). The waypoint marker snaps to the
+      nearest POINT ON that segment.
+      ROUTING WITH MID-SEGMENT WAYPOINTS: the snapped point splits its segment with a temporary node
+      connected to the segment's two intersection nodes (partial-length edges), so A* legs start and
+      end exactly where tapped. A segment that a leg passes through is marked covered (block-level,
+      undirected).
+
+R2.3  BRIDGES HANDLED EXPLICITLY. INCLUDE road bridges that carry a normal public street (viaducts,
+      overpasses, spans over rail cuts) so the grid is not fragmented before the largest-connected-
+      component step. Off-island crossings and highway bridges are excluded automatically by the
+      BOROCODE=1 filter, the highway/ramp exclusion, and the largest-component step. Spot-check
+      (Phase 0): a known in-grid street viaduct present; GW Bridge / Queensboro approaches absent.
+
+R2.4  COVERAGE UPDATES ARE ALWAYS A DIFF OF THE ROUTE'S NET CONTRIBUTION (fixes edit, same class as
+      the original delete bug, one level deeper).
+      net(route) = set(routedSegmentIDs) with manual overrides applied (added segments unioned in,
+      removed segments taken out).
+      save  = diff(empty, new):  increment counts for new.
+      delete = diff(old, empty):  decrement counts for old.
+      edit  = diff(old, new):    decrement (old - new), increment (new - old).
+      Covered = count > 0 throughout.
+
+R2.5  MARBLE HILL EXCLUDED. It is BOROCODE 1 but physically on the Bronx mainland, so under "main
+      island only" it is out. The boundary polygon used by the sanity check excludes it, and the
+      largest-connected-component step drops it anyway (it connects to the Bronx, which is
+      BOROCODE != 1 and already filtered, not to the island). Easily flipped later if desired.
+
+R2.6  STREET-DATA VERSIONING / MIGRATION (acknowledged risk). SegmentID and nodeID are unique only
+      WITHIN a LION release; PHYSICALID (the more stable key) was deliberately demoted. Store
+      streetDataVersion (the pinned LION release id) in the user store alongside routes. For this
+      local-only personal app a DB refresh may never happen, so this is accepted, not blocking. If a
+      refresh ever ships, the persisted waypoint COORDINATES give a re-snapping path to rebuild
+      routes against the new IDs.
+
+R2.7  TRAVEL DATE stored as a NORMALIZED CALENDAR DAY (year-month-day, no time-of-day) to avoid
+      timezone off-by-one when filtering by date range (Phase 3).
+
+R2.8  NODE INDEX SCOPE. The node index used for waypoint snapping contains only TRUE intersections
+      and dead-ends (degree != 2). LION's mid-block degree-2 pseudo-nodes (attribute/boundary splits)
+      are not snap targets, so markers never land mid-block at a non-corner. Routing still traverses
+      the full segment graph (degree-2 nodes included); optionally collapse them in the routing graph
+      for cleanliness. Note: because waypoints now snap to the nearest point on a segment (R2.2), not
+      to a node, marker placement is unaffected by pseudo-nodes regardless.
+
+R2.9  GEOMETRY BLOB LAYOUT PINNED so the Python writer and Swift reader agree: little-endian; a
+      uint32 vertexCount prefix; then vertexCount x (Float64 lon, Float64 lat), LON FIRST. Document
+      this exact layout next to both the writer and the reader.
+
+R2-polish:
+- INTERACTION MODEL (coverage semantics): the tool tracks what you actually traveled, so the
+  expected input is to tap at EACH TURN where your path changes direction; A* fills only the straight
+  runs between consecutive waypoints (in the grid, the real blocks). For origin/destination, A*
+  returns the shortest path, which can over-claim if you took a different route; editing (insert
+  waypoint, move, or the manual segment toggle) corrects it. State this in the UI/onboarding.
+- TRAFDIR COLUMN is RESERVED for a future one-way-aware routing mode; it is not consumed by any
+  current feature. Keep the column, mark it reserved so it is not mistaken for live data.
+- RENDERER STROKE WIDTHS: the covered stroke width must be >= the uncovered stroke width (covered
+  slightly wider), drawn above the faint full set, so no anti-aliased faint edges bleed around
+  covered blocks.
+
+PHASE 0: OFFLINE DATA PIPELINE (build-time tool, not shipped)
+-------------------------------------------------------------
+A standalone script (Python with geopandas/GDAL, or a Swift CLI), run once:
+1. Download the PINNED LION release from NYC Open Data / DCP "Bytes of the Big Apple"; record the
+   release id with the output.
+2. Keep BOROCODE = 1. Apply the row-selection rule (R2.1): keep SegmentType in {Undivided, Generic},
+   drop Roadbed and non-physical/paper types.
+3. Apply the street-type filter: include Street and in-grid road Bridge (R2.3); exclude highways,
+   ramps, alleys, paths, step-streets, driveways, ferries, tunnels.
+4. Reproject geometry 2263 -> 4326; orient each segment fromNode -> toNode; compute geodesic length
+   (meters).
+5. Build the graph (nodes from NodeIDFrom/NodeIDTo); keep the LARGEST CONNECTED COMPONENT (main
+   island); sanity-check with a main-island boundary polygon that EXCLUDES Marble Hill (R2.5).
+6. Emit bundled SQLite manhattan_streets.sqlite:
+   - segments(SegmentID PK, physicalID, name, trafdir [reserved], length_m, geom_blob, fromNode,
+     toNode)  -- geom_blob per R2.9
+   - R*Tree index over segment bounding boxes
+   - stored LION release id (streetDataVersion).
+7. SPOT-CHECKS (must pass): one undivided side street present exactly once; Park Ave present once and
+   not doubled; Central Park East Drive and West Drive each present once; a known in-grid street
+   viaduct present; FDR Drive, West Side Hwy, GW/Queensboro approaches, and a known step-street all
+   ABSENT; Marble Hill ABSENT; SegmentIDs unique; total street count ~10-12k.
+
+PHASE 1: CORE APP
+-----------------
+- StreetGraphStore: opens bundled SQLite read-only via GRDB.swift; loads segments and builds the
+  adjacency list + the true-intersection node index (R2.8) OFF the main thread (brief loading state).
+  Exposes nearestSegment(to:) (R*Tree bbox + point-to-polyline refine), route(from:to:) -> [SegmentID]
+  via A* (cost = length_m, heuristic = geodesic to goal), with mid-segment waypoint splitting (R2.2)
+  and defined no-route behavior.
+- Route (SwiftData, local): id, day (normalized calendar day, R2.7), waypoints [(snap coord, segment
+  + offset)], routedSegmentIDs [SegmentID], manualOverrides (added/removed SegmentIDs),
+  streetDataVersion (R2.6). No stored polyline.
+- CoverageModel: [SegmentID: Int] reference count; covered = count > 0; updated by net-contribution
+  DIFF on save/delete/edit (R2.4).
+- Map: MKMapView bridged into SwiftUI (NSViewRepresentable on macOS, UIViewRepresentable on iOS).
+  Two MKMultiPolyline overlays: uncovered (full set, faint, underneath) and covered (bright, on top,
+  stroke width >= uncovered, R2-polish). Rebuild only the covered overlay on coverage change. Default
+  camera frames the main island.
+- Tap-waypoint input: tap -> coordinate -> nearest SEGMENT; reject if > ~50 m (R2.2) else snap marker
+  to nearest point on it. Route consecutive waypoints via A* (mid-segment splitting), concatenate
+  oriented geometry, draw proposed route. Save -> create Route, apply coverage diff, covered segments
+  light up.
+
+PHASE 2: ORIGIN/DESTINATION + EDITING
+-------------------------------------
+- Origin/destination by address: autocomplete/geocode via MKLocalSearch (online). Offline fallback:
+  tap the two endpoints on the map. Snap endpoints to nearest segments, route, present for edit.
+- Editing (enabled by persisted waypoints): insert / move / delete waypoints with live re-routing of
+  only the affected legs; plus a "toggle this segment" tap (hit-tested via the R*Tree + point-to-
+  polyline refine, since MKMultiPolyline gives no per-sub-line hit) that adds/removes individual
+  SegmentIDs as manual overrides. Every mutation updates coverage via the net-contribution diff
+  (R2.4).
+
+PHASE 3: POLISH
+---------------
+- Route history list with edit/delete (edit works because waypoints are persisted).
+- "Nearest unexplored segment" finder.
+- Filter map by date range (over the normalized calendar day, R2.7).
+- Export/share a map snapshot: MKMapSnapshotter does NOT render overlays, so draw the covered
+  polylines onto the snapshot image manually and composite.
+- OPTIONAL add-on: a progress stat (e.g. length-weighted "unique street-miles covered"), only if
+  desired later.
+
+CRITICAL FILES (greenfield)
+---------------------------
+- tools/build_street_db.(py|swift): Phase 0 LION -> SQLite pipeline (pinned release, R2.1/R2.3/R2.9).
+- Resources/manhattan_streets.sqlite: bundled street graph + R-tree + streetDataVersion.
+- NYCExplorer/Data/StreetGraphStore.swift: off-main-thread load, node index, snapping, A* with
+  mid-segment split.
+- NYCExplorer/Data/Route.swift, CoverageModel.swift: SwiftData model + net-contribution-diff coverage.
+- NYCExplorer/Map/MapView.swift (+ #if os() gesture split): MKMapView bridge, two MKMultiPolyline
+  overlays, z-order + stroke widths, R-tree hit-testing.
+- NYCExplorer/Input/WaypointEntry.swift, RouteEntry.swift: the two input flows + editing.
+
+DEPENDENCIES
+------------
+- SwiftUI, MapKit, SwiftData (first-party).
+- GRDB.swift via SPM (SQLite + R*Tree).
+- Phase 0 tooling only: Python geopandas/GDAL or ogr2ogr (dev-time, not shipped).
+
+RISKS / REMAINING CONFIRMATIONS
+-------------------------------
+- Exact LION SegmentType and RW_TYPE numeric codes + non-physical flag: confirm in Phase 0 via the
+  spot-checks (R2.1, Phase 0 step 7).
+- Bridge classification edge cases: verify the in-grid viaduct spot-check and that no highway bridge
+  approaches leak in (R2.3).
+- Street-data refresh has no automatic ID migration; mitigated by stored waypoint coordinates and
+  streetDataVersion (R2.6). Accepted for a local personal app.
+- Autoroute can over-claim coverage on sparse waypoints; mitigated by the tap-at-each-turn model and
+  editing/manual toggle (R2-polish).
+
+VERIFICATION (END-TO-END)
+-------------------------
+1. Data pipeline: run the builder; all Phase 0 step-7 spot-checks pass (undivided street once, Park
+   Ave once/not doubled, both Central Park drives once, in-grid viaduct present; FDR / West Side Hwy
+   / off-island approaches / step-street / Marble Hill absent); unique SegmentID count ~10-12k;
+   largest-connected-component filter worked.
+2. Geometry round-trip: write a segment blob in Python and read it in Swift (R2.9 layout); vertices
+   match exactly; geodesic length is sane.
+3. Routing unit tests: route(from:to:) between two known intersections returns the expected ordered
+   SegmentID sequence and a sane distance; a mid-block tap on a long crosstown block is ACCEPTED
+   (R2.2) and routes correctly; a deliberately disconnected pair triggers no-route behavior.
+4. Coverage diff: save two overlapping routes; delete one and confirm the shared block STAYS covered;
+   EDIT a route to drop a leg and confirm only the dropped-and-not-otherwise-covered blocks go
+   uncovered (R2.4).
+5. Render/perf: launch on iPhone simulator and native macOS; full ~12k-segment uncovered overlay
+   draws faintly and pan/zoom stays smooth; covered overlay sits above with wider stroke and no color
+   bleed (R2-polish).
+6. E2E happy path: tap waypoints at each turn -> route snaps to streets -> save -> blocks turn
+   bright. Add an origin/destination route (online address, then offline tap fallback). Edit a saved
+   route (move a waypoint, toggle a segment). Quit and relaunch -> data persists locally.
+7. UI quality pass: be picky about pixel-level polish on the map, overlay colors / z-order / stroke
+   widths, snapped markers, and the route editor.

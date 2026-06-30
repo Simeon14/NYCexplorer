@@ -1,0 +1,920 @@
+[
+  {
+    "name": "1 Av",
+    "lines": "L",
+    "lon": -73.981628,
+    "lat": 40.730953
+  },
+  {
+    "name": "103 St",
+    "lines": "1",
+    "lon": -73.968379,
+    "lat": 40.799446
+  },
+  {
+    "name": "103 St",
+    "lines": "6",
+    "lon": -73.947478,
+    "lat": 40.7906
+  },
+  {
+    "name": "103 St",
+    "lines": "C B",
+    "lon": -73.961454,
+    "lat": 40.796092
+  },
+  {
+    "name": "110 St",
+    "lines": "6",
+    "lon": -73.94425,
+    "lat": 40.79502
+  },
+  {
+    "name": "110 St-Malcolm X Plaza",
+    "lines": "2 3",
+    "lon": -73.951822,
+    "lat": 40.799075
+  },
+  {
+    "name": "116 St",
+    "lines": "2 3",
+    "lon": -73.949625,
+    "lat": 40.802098
+  },
+  {
+    "name": "116 St",
+    "lines": "6",
+    "lon": -73.941617,
+    "lat": 40.798629
+  },
+  {
+    "name": "116 St",
+    "lines": "C B",
+    "lon": -73.954882,
+    "lat": 40.805085
+  },
+  {
+    "name": "116 St-Columbia University",
+    "lines": "1",
+    "lon": -73.96411,
+    "lat": 40.807722
+  },
+  {
+    "name": "125 St",
+    "lines": "1",
+    "lon": -73.958372,
+    "lat": 40.815581
+  },
+  {
+    "name": "125 St",
+    "lines": "2 3",
+    "lon": -73.945495,
+    "lat": 40.807754
+  },
+  {
+    "name": "125 St",
+    "lines": "4 5 6",
+    "lon": -73.937594,
+    "lat": 40.804138
+  },
+  {
+    "name": "125 St",
+    "lines": "A C B D",
+    "lon": -73.952343,
+    "lat": 40.811109
+  },
+  {
+    "name": "135 St",
+    "lines": "2 3",
+    "lon": -73.94077,
+    "lat": 40.814229
+  },
+  {
+    "name": "135 St",
+    "lines": "C B",
+    "lon": -73.947649,
+    "lat": 40.817894
+  },
+  {
+    "name": "137 St-City College",
+    "lines": "1",
+    "lon": -73.953676,
+    "lat": 40.822008
+  },
+  {
+    "name": "14 St",
+    "lines": "1 2 3",
+    "lon": -74.000201,
+    "lat": 40.737826
+  },
+  {
+    "name": "14 St",
+    "lines": "A C E",
+    "lon": -74.00169,
+    "lat": 40.740893
+  },
+  {
+    "name": "14 St",
+    "lines": "F M",
+    "lon": -73.996209,
+    "lat": 40.738228
+  },
+  {
+    "name": "14 St-Union Sq",
+    "lines": "4 5 6",
+    "lon": -73.989951,
+    "lat": 40.734673
+  },
+  {
+    "name": "14 St-Union Sq",
+    "lines": "L",
+    "lon": -73.99073,
+    "lat": 40.734789
+  },
+  {
+    "name": "14 St-Union Sq",
+    "lines": "N Q R W",
+    "lon": -73.990568,
+    "lat": 40.735736
+  },
+  {
+    "name": "145 St",
+    "lines": "1",
+    "lon": -73.95036,
+    "lat": 40.826551
+  },
+  {
+    "name": "145 St",
+    "lines": "3",
+    "lon": -73.936245,
+    "lat": 40.820421
+  },
+  {
+    "name": "145 St",
+    "lines": "A C",
+    "lon": -73.944216,
+    "lat": 40.824783
+  },
+  {
+    "name": "145 St",
+    "lines": "B D",
+    "lon": -73.944216,
+    "lat": 40.824783
+  },
+  {
+    "name": "155 St",
+    "lines": "B D",
+    "lon": -73.938209,
+    "lat": 40.830135
+  },
+  {
+    "name": "155 St",
+    "lines": "C",
+    "lon": -73.941514,
+    "lat": 40.830518
+  },
+  {
+    "name": "157 St",
+    "lines": "1",
+    "lon": -73.94489,
+    "lat": 40.834041
+  },
+  {
+    "name": "163 St-Amsterdam Av",
+    "lines": "C",
+    "lon": -73.939892,
+    "lat": 40.836013
+  },
+  {
+    "name": "168 St",
+    "lines": "A C",
+    "lon": -73.939561,
+    "lat": 40.840719
+  },
+  {
+    "name": "168 St-Washington Hts",
+    "lines": "1",
+    "lon": -73.940133,
+    "lat": 40.840556
+  },
+  {
+    "name": "175 St",
+    "lines": "A",
+    "lon": -73.939704,
+    "lat": 40.847391
+  },
+  {
+    "name": "18 St",
+    "lines": "1",
+    "lon": -73.997871,
+    "lat": 40.74104
+  },
+  {
+    "name": "181 St",
+    "lines": "1",
+    "lon": -73.933596,
+    "lat": 40.849505
+  },
+  {
+    "name": "181 St",
+    "lines": "A",
+    "lon": -73.937969,
+    "lat": 40.851695
+  },
+  {
+    "name": "190 St",
+    "lines": "A",
+    "lon": -73.93418,
+    "lat": 40.859022
+  },
+  {
+    "name": "191 St",
+    "lines": "1",
+    "lon": -73.929412,
+    "lat": 40.855225
+  },
+  {
+    "name": "2 Av",
+    "lines": "F",
+    "lon": -73.989938,
+    "lat": 40.723402
+  },
+  {
+    "name": "207 St",
+    "lines": "1",
+    "lon": -73.918822,
+    "lat": 40.864621
+  },
+  {
+    "name": "215 St",
+    "lines": "1",
+    "lon": -73.915279,
+    "lat": 40.869444
+  },
+  {
+    "name": "23 St",
+    "lines": "1",
+    "lon": -73.995657,
+    "lat": 40.744081
+  },
+  {
+    "name": "23 St",
+    "lines": "C E",
+    "lon": -73.998041,
+    "lat": 40.745906
+  },
+  {
+    "name": "23 St",
+    "lines": "F M",
+    "lon": -73.992821,
+    "lat": 40.742878
+  },
+  {
+    "name": "23 St",
+    "lines": "R W",
+    "lon": -73.989344,
+    "lat": 40.741303
+  },
+  {
+    "name": "23 St-Baruch College",
+    "lines": "6",
+    "lon": -73.986599,
+    "lat": 40.739864
+  },
+  {
+    "name": "28 St",
+    "lines": "1",
+    "lon": -73.993365,
+    "lat": 40.747215
+  },
+  {
+    "name": "28 St",
+    "lines": "6",
+    "lon": -73.984264,
+    "lat": 40.74307
+  },
+  {
+    "name": "28 St",
+    "lines": "R W",
+    "lon": -73.988691,
+    "lat": 40.745494
+  },
+  {
+    "name": "3 Av",
+    "lines": "L",
+    "lon": -73.986122,
+    "lat": 40.732849
+  },
+  {
+    "name": "33 St",
+    "lines": "6",
+    "lon": -73.982076,
+    "lat": 40.746081
+  },
+  {
+    "name": "34 St-Herald Sq",
+    "lines": "B D F M",
+    "lon": -73.987823,
+    "lat": 40.749719
+  },
+  {
+    "name": "34 St-Herald Sq",
+    "lines": "N Q R W",
+    "lon": -73.98795,
+    "lat": 40.749567
+  },
+  {
+    "name": "34 St-Hudson Yards",
+    "lines": "7",
+    "lon": -74.00191,
+    "lat": 40.755882
+  },
+  {
+    "name": "34 St-Penn Station",
+    "lines": "1 2 3",
+    "lon": -73.991057,
+    "lat": 40.750373
+  },
+  {
+    "name": "34 St-Penn Station",
+    "lines": "A C E",
+    "lon": -73.993391,
+    "lat": 40.752287
+  },
+  {
+    "name": "42 St-Bryant Pk",
+    "lines": "B D F M",
+    "lon": -73.984569,
+    "lat": 40.754222
+  },
+  {
+    "name": "42 St-Port Authority Bus Terminal",
+    "lines": "A C E",
+    "lon": -73.989735,
+    "lat": 40.757308
+  },
+  {
+    "name": "47-50 Sts-Rockefeller Ctr",
+    "lines": "B D F M",
+    "lon": -73.981329,
+    "lat": 40.758663
+  },
+  {
+    "name": "49 St",
+    "lines": "N R W",
+    "lon": -73.984139,
+    "lat": 40.759901
+  },
+  {
+    "name": "5 Av",
+    "lines": "7",
+    "lon": -73.981963,
+    "lat": 40.753821
+  },
+  {
+    "name": "5 Av/53 St",
+    "lines": "E F",
+    "lon": -73.975224,
+    "lat": 40.760167
+  },
+  {
+    "name": "5 Av/59 St",
+    "lines": "N R W",
+    "lon": -73.973347,
+    "lat": 40.764811
+  },
+  {
+    "name": "50 St",
+    "lines": "1",
+    "lon": -73.983849,
+    "lat": 40.761728
+  },
+  {
+    "name": "50 St",
+    "lines": "C E",
+    "lon": -73.985984,
+    "lat": 40.762456
+  },
+  {
+    "name": "51 St",
+    "lines": "6",
+    "lon": -73.97192,
+    "lat": 40.757107
+  },
+  {
+    "name": "57 St",
+    "lines": "M",
+    "lon": -73.97745,
+    "lat": 40.763972
+  },
+  {
+    "name": "57 St-7 Av",
+    "lines": "N Q R W",
+    "lon": -73.980658,
+    "lat": 40.764664
+  },
+  {
+    "name": "59 St",
+    "lines": "4 5 6",
+    "lon": -73.967967,
+    "lat": 40.762526
+  },
+  {
+    "name": "59 St-Columbus Circle",
+    "lines": "1",
+    "lon": -73.981929,
+    "lat": 40.768247
+  },
+  {
+    "name": "59 St-Columbus Circle",
+    "lines": "A C B D",
+    "lon": -73.981736,
+    "lat": 40.768296
+  },
+  {
+    "name": "6 Av",
+    "lines": "L",
+    "lon": -73.996786,
+    "lat": 40.737335
+  },
+  {
+    "name": "66 St-Lincoln Center",
+    "lines": "1",
+    "lon": -73.982209,
+    "lat": 40.77344
+  },
+  {
+    "name": "68 St-Hunter College",
+    "lines": "6",
+    "lon": -73.96387,
+    "lat": 40.768141
+  },
+  {
+    "name": "7 Av",
+    "lines": "E B D",
+    "lon": -73.981637,
+    "lat": 40.762862
+  },
+  {
+    "name": "72 St",
+    "lines": "1 2 3",
+    "lon": -73.98197,
+    "lat": 40.778453
+  },
+  {
+    "name": "72 St",
+    "lines": "C B",
+    "lon": -73.97641,
+    "lat": 40.775594
+  },
+  {
+    "name": "72 St",
+    "lines": "Q",
+    "lon": -73.958424,
+    "lat": 40.768799
+  },
+  {
+    "name": "77 St",
+    "lines": "6",
+    "lon": -73.959874,
+    "lat": 40.77362
+  },
+  {
+    "name": "79 St",
+    "lines": "1",
+    "lon": -73.979917,
+    "lat": 40.783934
+  },
+  {
+    "name": "8 Av",
+    "lines": "L",
+    "lon": -74.002578,
+    "lat": 40.739777
+  },
+  {
+    "name": "8 St-NYU",
+    "lines": "R W",
+    "lon": -73.992629,
+    "lat": 40.730328
+  },
+  {
+    "name": "81 St-Museum of Natural History",
+    "lines": "C B",
+    "lon": -73.972143,
+    "lat": 40.781433
+  },
+  {
+    "name": "86 St",
+    "lines": "1",
+    "lon": -73.976218,
+    "lat": 40.788644
+  },
+  {
+    "name": "86 St",
+    "lines": "4 5 6",
+    "lon": -73.955589,
+    "lat": 40.779492
+  },
+  {
+    "name": "86 St",
+    "lines": "C B",
+    "lon": -73.968916,
+    "lat": 40.785868
+  },
+  {
+    "name": "86 St",
+    "lines": "Q",
+    "lon": -73.951787,
+    "lat": 40.777891
+  },
+  {
+    "name": "96 St",
+    "lines": "1 2 3",
+    "lon": -73.972323,
+    "lat": 40.793919
+  },
+  {
+    "name": "96 St",
+    "lines": "6",
+    "lon": -73.95107,
+    "lat": 40.785672
+  },
+  {
+    "name": "96 St",
+    "lines": "C B",
+    "lon": -73.964696,
+    "lat": 40.791642
+  },
+  {
+    "name": "96 St",
+    "lines": "Q",
+    "lon": -73.947152,
+    "lat": 40.784318
+  },
+  {
+    "name": "Astor Pl",
+    "lines": "6",
+    "lon": -73.99107,
+    "lat": 40.730054
+  },
+  {
+    "name": "Bleecker St",
+    "lines": "6",
+    "lon": -73.994659,
+    "lat": 40.725915
+  },
+  {
+    "name": "Bowery",
+    "lines": "J Z",
+    "lon": -73.993915,
+    "lat": 40.72028
+  },
+  {
+    "name": "Bowling Green",
+    "lines": "4 5",
+    "lon": -74.014065,
+    "lat": 40.704817
+  },
+  {
+    "name": "Broad St",
+    "lines": "J Z",
+    "lon": -74.011056,
+    "lat": 40.706476
+  },
+  {
+    "name": "Broadway-Lafayette St",
+    "lines": "B D F M",
+    "lon": -73.996204,
+    "lat": 40.725297
+  },
+  {
+    "name": "Brooklyn Bridge-City Hall",
+    "lines": "4 5 6",
+    "lon": -74.004131,
+    "lat": 40.713065
+  },
+  {
+    "name": "Canal St",
+    "lines": "1",
+    "lon": -74.006277,
+    "lat": 40.722854
+  },
+  {
+    "name": "Canal St",
+    "lines": "6",
+    "lon": -74.000193,
+    "lat": 40.718803
+  },
+  {
+    "name": "Canal St",
+    "lines": "A C E",
+    "lon": -74.005229,
+    "lat": 40.720824
+  },
+  {
+    "name": "Canal St",
+    "lines": "J Z",
+    "lon": -73.999892,
+    "lat": 40.718092
+  },
+  {
+    "name": "Canal St",
+    "lines": "N Q",
+    "lon": -74.00046,
+    "lat": 40.718383
+  },
+  {
+    "name": "Canal St",
+    "lines": "R W",
+    "lon": -74.001775,
+    "lat": 40.719527
+  },
+  {
+    "name": "Cathedral Pkwy (110 St)",
+    "lines": "1",
+    "lon": -73.966847,
+    "lat": 40.803967
+  },
+  {
+    "name": "Cathedral Pkwy (110 St)",
+    "lines": "C B",
+    "lon": -73.958161,
+    "lat": 40.800603
+  },
+  {
+    "name": "Chambers St",
+    "lines": "1 2 3",
+    "lon": -74.009266,
+    "lat": 40.715478
+  },
+  {
+    "name": "Chambers St",
+    "lines": "A C",
+    "lon": -74.008585,
+    "lat": 40.714111
+  },
+  {
+    "name": "Chambers St",
+    "lines": "J Z",
+    "lon": -74.003401,
+    "lat": 40.713243
+  },
+  {
+    "name": "Christopher St-Stonewall",
+    "lines": "1",
+    "lon": -74.002906,
+    "lat": 40.733422
+  },
+  {
+    "name": "City Hall",
+    "lines": "R W",
+    "lon": -74.006978,
+    "lat": 40.713282
+  },
+  {
+    "name": "Cortlandt St",
+    "lines": "R W",
+    "lon": -74.011029,
+    "lat": 40.710668
+  },
+  {
+    "name": "Delancey St-Essex St",
+    "lines": "F",
+    "lon": -73.988114,
+    "lat": 40.718611
+  },
+  {
+    "name": "Delancey St-Essex St",
+    "lines": "M J Z",
+    "lon": -73.987437,
+    "lat": 40.718315
+  },
+  {
+    "name": "Dyckman St",
+    "lines": "1",
+    "lon": -73.925536,
+    "lat": 40.860531
+  },
+  {
+    "name": "Dyckman St",
+    "lines": "A",
+    "lon": -73.927271,
+    "lat": 40.865491
+  },
+  {
+    "name": "East Broadway",
+    "lines": "F",
+    "lon": -73.990173,
+    "lat": 40.713715
+  },
+  {
+    "name": "Franklin St",
+    "lines": "1",
+    "lon": -74.006886,
+    "lat": 40.719318
+  },
+  {
+    "name": "Fulton St",
+    "lines": "2 3",
+    "lon": -74.006571,
+    "lat": 40.709416
+  },
+  {
+    "name": "Fulton St",
+    "lines": "4 5",
+    "lon": -74.009509,
+    "lat": 40.710368
+  },
+  {
+    "name": "Fulton St",
+    "lines": "A C",
+    "lon": -74.007691,
+    "lat": 40.710197
+  },
+  {
+    "name": "Fulton St",
+    "lines": "J Z",
+    "lon": -74.007582,
+    "lat": 40.710374
+  },
+  {
+    "name": "Grand Central-42 St",
+    "lines": "4 5 6",
+    "lon": -73.976848,
+    "lat": 40.751776
+  },
+  {
+    "name": "Grand Central-42 St",
+    "lines": "7",
+    "lon": -73.976041,
+    "lat": 40.751431
+  },
+  {
+    "name": "Grand Central-42 St",
+    "lines": "S",
+    "lon": -73.979189,
+    "lat": 40.752769
+  },
+  {
+    "name": "Grand St",
+    "lines": "B D",
+    "lon": -73.993753,
+    "lat": 40.718267
+  },
+  {
+    "name": "Harlem-148 St",
+    "lines": "3",
+    "lon": -73.93647,
+    "lat": 40.82388
+  },
+  {
+    "name": "Houston St",
+    "lines": "1",
+    "lon": -74.005367,
+    "lat": 40.728251
+  },
+  {
+    "name": "Inwood-207 St",
+    "lines": "A",
+    "lon": -73.919899,
+    "lat": 40.868072
+  },
+  {
+    "name": "Lexington Av/53 St",
+    "lines": "E F",
+    "lon": -73.969055,
+    "lat": 40.757552
+  },
+  {
+    "name": "Lexington Av/59 St",
+    "lines": "N R W",
+    "lon": -73.967258,
+    "lat": 40.76266
+  },
+  {
+    "name": "Lexington Av/63 St",
+    "lines": "M Q",
+    "lon": -73.966113,
+    "lat": 40.764629
+  },
+  {
+    "name": "Marble Hill-225 St",
+    "lines": "1",
+    "lon": -73.909831,
+    "lat": 40.874561
+  },
+  {
+    "name": "Park Place",
+    "lines": "2 3",
+    "lon": -74.008811,
+    "lat": 40.713051
+  },
+  {
+    "name": "Prince St",
+    "lines": "R W",
+    "lon": -73.997702,
+    "lat": 40.724329
+  },
+  {
+    "name": "Rector St",
+    "lines": "1",
+    "lon": -74.013783,
+    "lat": 40.707513
+  },
+  {
+    "name": "Rector St",
+    "lines": "R W",
+    "lon": -74.013342,
+    "lat": 40.70722
+  },
+  {
+    "name": "Roosevelt Island",
+    "lines": "M",
+    "lon": -73.95326,
+    "lat": 40.759145
+  },
+  {
+    "name": "South Ferry",
+    "lines": "1",
+    "lon": -74.013664,
+    "lat": 40.702068
+  },
+  {
+    "name": "Spring St",
+    "lines": "6",
+    "lon": -73.997141,
+    "lat": 40.722301
+  },
+  {
+    "name": "Spring St",
+    "lines": "C E",
+    "lon": -74.003739,
+    "lat": 40.726227
+  },
+  {
+    "name": "Times Sq-42 St",
+    "lines": "1 2 3",
+    "lon": -73.987495,
+    "lat": 40.75529
+  },
+  {
+    "name": "Times Sq-42 St",
+    "lines": "7",
+    "lon": -73.987691,
+    "lat": 40.755477
+  },
+  {
+    "name": "Times Sq-42 St",
+    "lines": "N Q R W",
+    "lon": -73.986754,
+    "lat": 40.754672
+  },
+  {
+    "name": "Times Sq-42 St",
+    "lines": "S",
+    "lon": -73.986229,
+    "lat": 40.755983
+  },
+  {
+    "name": "W 4 St-Wash Sq",
+    "lines": "A C E",
+    "lon": -74.000495,
+    "lat": 40.732338
+  },
+  {
+    "name": "W 4 St-Wash Sq",
+    "lines": "B D F M",
+    "lon": -74.000495,
+    "lat": 40.732338
+  },
+  {
+    "name": "WTC Cortlandt",
+    "lines": "1",
+    "lon": -74.012188,
+    "lat": 40.711835
+  },
+  {
+    "name": "Wall St",
+    "lines": "2 3",
+    "lon": -74.0091,
+    "lat": 40.706821
+  },
+  {
+    "name": "Wall St",
+    "lines": "4 5",
+    "lon": -74.011862,
+    "lat": 40.707557
+  },
+  {
+    "name": "Whitehall St-South Ferry",
+    "lines": "R W",
+    "lon": -74.012994,
+    "lat": 40.703087
+  },
+  {
+    "name": "World Trade Center",
+    "lines": "E",
+    "lon": -74.009781,
+    "lat": 40.712582
+  }
+]

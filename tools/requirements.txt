@@ -1,0 +1,12 @@
+# Phase 0 pipeline dependencies (build-time only; not shipped in the app).
+#
+# The pipeline reads LION over the public ArcGIS REST API (urllib + json, stdlib) or from a
+# local LION-shaped GeoJSON, and writes SQLite (sqlite3, stdlib). The only third-party
+# requirement is pyproj, used for the 2263 -> 4326 reprojection and the geodesic length.
+pyproj>=3.6
+
+# Optional: only needed if you extend the pipeline to read a local LION File Geodatabase
+# (.gdb) or shapefile directly instead of the ArcGIS/GeoJSON sources.
+# geopandas>=1.0
+# pyogrio>=0.8
+# shapely>=2.0

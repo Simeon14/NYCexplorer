@@ -1,0 +1,462 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0414F626E3614AA5634459FA /* MapScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F89DB4AEF2C5E6B9C13026 /* MapScreen.swift */; };
+		2E3B26DD042288CD78986ECB /* RouteHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F096A6F8C93AD4E4636D1D /* RouteHistoryView.swift */; };
+		44C8F4D0BD6197FED7F3990F /* NYCExplorerCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5FD8AB95A09478A1A421099C /* NYCExplorerCore */; };
+		5D9AF8CCE159A308BB415909 /* NYCExplorerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8825C608664AAEDC57804CA4 /* NYCExplorerApp.swift */; };
+		6DA3145E258C7B9D55BBA106 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318273CDA81CE28122C2483D /* ContentView.swift */; };
+		AE56BCDD33EB084535E74D66 /* PersistentRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71D51D2562B80B57F8A73A67 /* PersistentRoute.swift */; };
+		CFD204EDAC01506386EBB292 /* NYCExplorerMapKit in Frameworks */ = {isa = PBXBuildFile; productRef = BFC57853AC713083680D632C /* NYCExplorerMapKit */; };
+		D306CF52CEDE7168301DC8E0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 91544F9E3E3B35F1EC7603CC /* Assets.xcassets */; };
+		D730D4110CC6A1A568159652 /* subway_stations.json in Resources */ = {isa = PBXBuildFile; fileRef = B7A3C5E70265B84D6D379D35 /* subway_stations.json */; };
+		E2E9D1FC8683DCF5B3E72FFE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E0683A2BAAB8CDE22F982F /* AppModel.swift */; };
+		F225540ECF12254F84A16F99 /* AddressSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB550E31E5C727DB6E05039 /* AddressSearchView.swift */; };
+		F8551346D1F9351B8245DFED /* manhattan_streets.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = E8AF6A2D7BE1B701C2ACDA12 /* manhattan_streets.sqlite */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		05E0683A2BAAB8CDE22F982F /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		1FB550E31E5C727DB6E05039 /* AddressSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressSearchView.swift; sourceTree = "<group>"; };
+		318273CDA81CE28122C2483D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		39EB6950A26D7122699E0DCE /* Core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Core; path = ../Core; sourceTree = SOURCE_ROOT; };
+		71D51D2562B80B57F8A73A67 /* PersistentRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistentRoute.swift; sourceTree = "<group>"; };
+		8825C608664AAEDC57804CA4 /* NYCExplorerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NYCExplorerApp.swift; sourceTree = "<group>"; };
+		88F89DB4AEF2C5E6B9C13026 /* MapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapScreen.swift; sourceTree = "<group>"; };
+		91544F9E3E3B35F1EC7603CC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B7A3C5E70265B84D6D379D35 /* subway_stations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = subway_stations.json; sourceTree = "<group>"; };
+		B9F096A6F8C93AD4E4636D1D /* RouteHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteHistoryView.swift; sourceTree = "<group>"; };
+		E8AF6A2D7BE1B701C2ACDA12 /* manhattan_streets.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = manhattan_streets.sqlite; sourceTree = "<group>"; };
+		FADBBBC494DC9B2D1B18BE28 /* NYCExplorer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NYCExplorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4CD270A3B0DB7216D77BD502 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44C8F4D0BD6197FED7F3990F /* NYCExplorerCore in Frameworks */,
+				CFD204EDAC01506386EBB292 /* NYCExplorerMapKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0876B6D5A258F97235AF0508 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				05E0683A2BAAB8CDE22F982F /* AppModel.swift */,
+				71D51D2562B80B57F8A73A67 /* PersistentRoute.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		10F0DB9C2F1CBCB60200A964 /* NYCexplorer */ = {
+			isa = PBXGroup;
+			children = (
+				27E71472881DC8D3F211A5DB /* Resources */,
+			);
+			name = NYCexplorer;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		11BC45882555A8F53DC777EC = {
+			isa = PBXGroup;
+			children = (
+				558F8529C43A462636E42A5F /* NYCExplorer */,
+				10F0DB9C2F1CBCB60200A964 /* NYCexplorer */,
+				97CFD6696750B32FCB9A4F0F /* Packages */,
+				670D6CD11188D0FBCE355424 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		27E71472881DC8D3F211A5DB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E8AF6A2D7BE1B701C2ACDA12 /* manhattan_streets.sqlite */,
+				B7A3C5E70265B84D6D379D35 /* subway_stations.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		558F8529C43A462636E42A5F /* NYCExplorer */ = {
+			isa = PBXGroup;
+			children = (
+				91544F9E3E3B35F1EC7603CC /* Assets.xcassets */,
+				318273CDA81CE28122C2483D /* ContentView.swift */,
+				8825C608664AAEDC57804CA4 /* NYCExplorerApp.swift */,
+				0876B6D5A258F97235AF0508 /* Data */,
+				587332160360A898A3CFDFCB /* Input */,
+				9CABB3042A8ECAC502103C3F /* Map */,
+				DB1F63EA03E85F8F037BF236 /* Screens */,
+			);
+			path = NYCExplorer;
+			sourceTree = "<group>";
+		};
+		587332160360A898A3CFDFCB /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				1FB550E31E5C727DB6E05039 /* AddressSearchView.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		670D6CD11188D0FBCE355424 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FADBBBC494DC9B2D1B18BE28 /* NYCExplorer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		97CFD6696750B32FCB9A4F0F /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				39EB6950A26D7122699E0DCE /* Core */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		9CABB3042A8ECAC502103C3F /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				88F89DB4AEF2C5E6B9C13026 /* MapScreen.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+		DB1F63EA03E85F8F037BF236 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				B9F096A6F8C93AD4E4636D1D /* RouteHistoryView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0FD3EE01A0B8E3E0E8DD89 /* NYCExplorer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3BAA4FC9FE2F091974D22B5 /* Build configuration list for PBXNativeTarget "NYCExplorer" */;
+			buildPhases = (
+				1EFD01677913F1D8F26A11E8 /* Sources */,
+				C45A957B51EF9C5443FBCC79 /* Resources */,
+				4CD270A3B0DB7216D77BD502 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NYCExplorer;
+			packageProductDependencies = (
+				5FD8AB95A09478A1A421099C /* NYCExplorerCore */,
+				BFC57853AC713083680D632C /* NYCExplorerMapKit */,
+			);
+			productName = NYCExplorer;
+			productReference = FADBBBC494DC9B2D1B18BE28 /* NYCExplorer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3F65D11276CAF7278330BC37 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					AA0FD3EE01A0B8E3E0E8DD89 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 300D841EAF587AB8D8A03256 /* Build configuration list for PBXProject "NYCExplorer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 11BC45882555A8F53DC777EC;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A6A9A376FAA572E8AAB940E1 /* XCLocalSwiftPackageReference "../Core" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 670D6CD11188D0FBCE355424 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0FD3EE01A0B8E3E0E8DD89 /* NYCExplorer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C45A957B51EF9C5443FBCC79 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D306CF52CEDE7168301DC8E0 /* Assets.xcassets in Resources */,
+				F8551346D1F9351B8245DFED /* manhattan_streets.sqlite in Resources */,
+				D730D4110CC6A1A568159652 /* subway_stations.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1EFD01677913F1D8F26A11E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F225540ECF12254F84A16F99 /* AddressSearchView.swift in Sources */,
+				E2E9D1FC8683DCF5B3E72FFE /* AppModel.swift in Sources */,
+				6DA3145E258C7B9D55BBA106 /* ContentView.swift in Sources */,
+				0414F626E3614AA5634459FA /* MapScreen.swift in Sources */,
+				5D9AF8CCE159A308BB415909 /* NYCExplorerApp.swift in Sources */,
+				AE56BCDD33EB084535E74D66 /* PersistentRoute.swift in Sources */,
+				2E3B26DD042288CD78986ECB /* RouteHistoryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		282F9128306308C2265898EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = NYCExplorer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nycexplorer.app;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6043D74580F1E00D2EAACE13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		79AAFB2EB6C443D971753FF7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = NYCExplorer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.navigation";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nycexplorer.app;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F5B04C15A9B7EBBF36A5A626 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		300D841EAF587AB8D8A03256 /* Build configuration list for PBXProject "NYCExplorer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6043D74580F1E00D2EAACE13 /* Debug */,
+				F5B04C15A9B7EBBF36A5A626 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C3BAA4FC9FE2F091974D22B5 /* Build configuration list for PBXNativeTarget "NYCExplorer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79AAFB2EB6C443D971753FF7 /* Debug */,
+				282F9128306308C2265898EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A6A9A376FAA572E8AAB940E1 /* XCLocalSwiftPackageReference "../Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5FD8AB95A09478A1A421099C /* NYCExplorerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NYCExplorerCore;
+		};
+		BFC57853AC713083680D632C /* NYCExplorerMapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NYCExplorerMapKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3F65D11276CAF7278330BC37 /* Project object */;
+}
